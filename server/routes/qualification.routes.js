@@ -5,9 +5,9 @@ import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
-// Logged-in users can view qualifications
+// Anyone can view qualifications
 router.route("/api/qualifications")
-  .get(authCtrl.requireSignin, qualificationCtrl.list);
+  .get(qualificationCtrl.list);
 
 // Only Admins can create or delete all qualifications
 router.route("/api/qualifications")
@@ -16,7 +16,7 @@ router.route("/api/qualifications")
 
 // Individual qualification operations
 router.route("/api/qualifications/:qualificationId")
-  .get(authCtrl.requireSignin, qualificationCtrl.read)
+  .get(qualificationCtrl.read)
   .put(authCtrl.requireSignin, authCtrl.isAdmin, qualificationCtrl.update)
   .delete(authCtrl.requireSignin, authCtrl.isAdmin, qualificationCtrl.remove);
 

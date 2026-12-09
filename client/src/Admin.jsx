@@ -1,8 +1,7 @@
 
 import React, { useEffect, useState, useContext } from "react";
 import { AuthContext } from "./AuthContext";
-
-const API = "http://localhost:3000";
+import API_BASE_URL from "./api";
 
 export default function Admin() {
   const { user } = useContext(AuthContext);
@@ -35,7 +34,7 @@ export default function Admin() {
 
   const loadItems = async () => {
     try {
-      const response = await fetch(`${API}/api/${activeTab}`, {
+      const response = await fetch(`${API_BASE_URL}/api/${activeTab}`, {
         headers,
       });
 
@@ -81,8 +80,8 @@ export default function Admin() {
     setMessage("");
 
     const url = editingId
-      ? `${API}/api/${activeTab}/${editingId}`
-      : `${API}/api/${activeTab}`;
+      ? `${API_BASE_URL}/api/${activeTab}/${editingId}`
+      : `${API_BASE_URL}/api/${activeTab}`;
 
     try {
       const response = await fetch(url, {
@@ -129,7 +128,7 @@ export default function Admin() {
 
     try {
       const response = await fetch(
-        `${API}/api/${activeTab}/${id}`,
+        `${API_BASE_URL}/api/${activeTab}/${id}`,
         {
           method: "DELETE",
           headers,

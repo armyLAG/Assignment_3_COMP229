@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
 
+import React, { useState } from 'react';
+import API_BASE_URL from './api';
 
 export default function Contact() {
-
-  // Stores the information entered into the contact form
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -12,7 +11,6 @@ export default function Contact() {
     message: ''
   });
 
-  // Updates form data whenever the user types
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -22,51 +20,47 @@ export default function Contact() {
     });
   };
 
-  // Handles the form submission
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-const handleSubmit = async (event) => {
-  event.preventDefault();
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contacts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          firstname: formData.firstName,
+          lastname: formData.lastName,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
 
-  try {
-    const response = await fetch("http://localhost:3000/api/contacts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-      firstname: formData.firstName,
-      lastname: formData.lastName,
-      phone: formData.phone,
-      email: formData.email,
-      message: formData.message,
-}),
-    });
+      const data = await response.json();
 
-    const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message");
+      }
 
-    if (!response.ok) {
-      throw new Error(data.error || "Failed to send message");
+      alert("Message sent successfully!");
+
+      setFormData({
+        firstName: "",
+        lastName: "",
+        phone: "",
+        email: "",
+        message: "",
+      });
+
+    } catch (error) {
+      alert(error.message);
     }
-
-    alert("Message sent successfully!");
-
-    setFormData({
-      firstName: "",
-      lastName: "",
-      phone: "",
-      email: "",
-      message: "",
-    });
-
-  } catch (error) {
-    alert(error.message);
-  }
-};
-
+  };
 
   return (
     <main className="contact-page">
-
       <div className="contact-header">
         <p className="section-label">GET IN TOUCH</p>
         <h1>Contact Me</h1>
@@ -77,8 +71,6 @@ const handleSubmit = async (event) => {
       </div>
 
       <section className="contact-container">
-
-        {/* Contact Information */}
         <div className="contact-info">
           <h2>Contact Information</h2>
 
@@ -98,10 +90,8 @@ const handleSubmit = async (event) => {
           </div>
         </div>
 
-        {/* Contact Form */}
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-row">
-
             <div className="form-group">
               <label htmlFor="firstName">First Name</label>
               <input
@@ -125,7 +115,6 @@ const handleSubmit = async (event) => {
                 required
               />
             </div>
-
           </div>
 
           <div className="form-group">
@@ -166,11 +155,8 @@ const handleSubmit = async (event) => {
           <button type="submit" className="submit-button">
             Send Message
           </button>
-
         </form>
-
       </section>
-
     </main>
   );
 }

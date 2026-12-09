@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import API_BASE_URL from "./api";
 
 export default function Project() {
   const [projects, setProjects] = useState([]);
@@ -8,15 +9,8 @@ export default function Project() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const token = localStorage.getItem("token");
-
         const response = await fetch(
-          "http://localhost:3000/api/projects",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+          `${API_BASE_URL}/api/projects`
         );
 
         const data = await response.json();
@@ -52,9 +46,7 @@ export default function Project() {
           <div className="project-card" key={item._id}>
             <div className="project-info">
               <h2>{item.title}</h2>
-              <p>
-                {item.firstname} {item.lastname}
-              </p>
+              <p>{item.firstname} {item.lastname}</p>
 
               {item.completion && (
                 <p>

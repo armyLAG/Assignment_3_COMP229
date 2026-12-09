@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import API_BASE_URL from "./api";
 
 export default function Education() {
   const [qualifications, setQualifications] = useState([]);
@@ -8,15 +9,8 @@ export default function Education() {
   useEffect(() => {
     const fetchQualifications = async () => {
       try {
-        const token = localStorage.getItem("token");
-
         const response = await fetch(
-          "http://localhost:3000/api/qualifications",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+          `${API_BASE_URL}/api/qualifications`
         );
 
         const data = await response.json();
@@ -58,9 +52,7 @@ export default function Education() {
 
             <div className="education-info">
               <h2>{item.title}</h2>
-              <h3>
-                {item.firstname} {item.lastname}
-              </h3>
+              <h3>{item.firstname} {item.lastname}</h3>
               {item.completion && (
                 <p>
                   Completed: {new Date(item.completion).toLocaleDateString()}

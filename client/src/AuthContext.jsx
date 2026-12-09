@@ -1,5 +1,6 @@
 
 import React, { createContext, useState } from "react";
+import API_BASE_URL from "./api";
 
 export const AuthContext = createContext();
 
@@ -10,7 +11,7 @@ export function AuthProvider({ children }) {
   });
 
   const signin = async (credentials) => {
-    const response = await fetch("http://localhost:3000/auth/signin", {
+    const response = await fetch(`${API_BASE_URL}/auth/signin`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -34,7 +35,7 @@ export function AuthProvider({ children }) {
 
   const signout = async () => {
     try {
-      await fetch("http://localhost:3000/auth/signout", {
+      await fetch(`${API_BASE_URL}/auth/signout`, {
         method: "GET",
         credentials: "include",
       });
