@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 export default function Services() {
@@ -47,7 +48,10 @@ export default function Services() {
 
       </section>
 
+      <p className="section-label">
+        New Update: Our services are continuously improving!
+      </p>
+
     </main>
   );
-  
 }
